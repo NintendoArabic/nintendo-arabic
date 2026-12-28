@@ -8,7 +8,6 @@ concurrency: {group: update}
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -20,6 +19,11 @@ jobs:
           git add news.json
           git diff --cached --quiet || (git commit -m news && git push)
           mkdir site && cp index.html news.json site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: {path: site}
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5
