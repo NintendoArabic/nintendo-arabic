@@ -7,12 +7,12 @@ FEEDS = {
     "Nintendo of America (YouTube)": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGIY_O-8vW4rfX98KlMkvRg",
 }
 KEY = os.environ["GEMINI_API_KEY"]
-MODEL = "gemini-flash-latest"
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 A = "{http://www.w3.org/2005/Atom}"
 
 def get(url, data=None, headers={}):
     req = urllib.request.Request(url, data, {"User-Agent": "Mozilla/5.0", **headers})
-    return urllib.request.urlopen(req, timeout=60).read()
+    return urllib.request.urlopen(req, timeout=120).read()
 
 def clean(s):
     return html.unescape(re.sub("<[^>]+>", " ", s or "")).strip()[:600]
@@ -26,34 +26,43 @@ def read(name, url):
         yield dict(source=name, original=clean(e.findtext(A + "title")), text="",
                    link=e.find(A + "link").get("href"), date=e.findtext(A + "published"))
 
-def translate(n):
-    prompt = ("ترجم خبر نينتندو إلى العربية. أبقِ أسماء الألعاب والأجهزة بالإنجليزية. لا تضف معلومات. "
-              'أعد JSON بالمفتاحين title و summary (اترك summary فارغا إن لم يوجد نص).\n'
-              + json.dumps({"title": n["original"], "text": n["text"]}))
+def translate(items):
+    prompt = ("ترجم أخبار نينتدو التالية إلى العربية. أبقِ أسماء الألعاب والأجهزة بالإنجليزية ولا تضف معلومات. "
+              "أعد مصفوفة JSON بنفس العدد والترتيب، كل عنصر فيه title و summary (فارغ إن لم يوجد نص).\n"
+              + json.dumps([{"title": n["original"], "text": n["text"]} for n in items]))
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
-    res = json.loads(get(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-                         json.dumps(body).encode(), {"x-goog-api-key": KEY, "Content-Type": "application/json"}))
-    return json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
+    for attempt in range(4):
+        model = MODELS[attempt % 2]
+        try:
+            res = json.loads(get(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                 json.dumps(body).encode(), {"x-goog-api-key": KEY, "Content-Type": "application/json"}))
+            out = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
+            assert len(out) == len(items)
+            return out
+        except Exception as e:
+            print("translation failed:", model, e)
+            time.sleep(20 * (attempt + 1))
+    return []
 
 old = json.load(open("news.json", encoding="utf-8"))
 seen = {n["link"] for n in old}
 new, ok = [], 0
 for name, url in FEEDS.items():
     try:
-        new += [n for n in list(read(name, url))[:10] if n["link"] not in seen]
+        found = list(read(name, url))[:10]
+        print(name, "found", len(found))
+        new += [n for n in found if n["link"] not in seen]
         ok += 1
     except Exception as e:
         print("feed failed:", name, e)
 
-for n in new[:10]:
-    try:
-        t = translate(n)
+new = new[:20]
+if new:
+    for n, t in zip(new, translate(new)):
         old.append({**{k: n[k] for k in ("source", "original", "link", "date")},
                     "title": t["title"], "summary": t.get("summary", "")})
-        time.sleep(7)
-    except Exception as e:
-        print("translation failed:", e)
+    print("saved total:", len(old))
 
 old.sort(key=lambda n: n["date"], reverse=True)
 json.dump(old[:200], open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
