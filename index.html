@@ -40,7 +40,7 @@ footer a,footer b{display:block}
 </style></head><body>
 <header><div class="w"><a class="logo" href="./">نينتندو بالعربية</a>
 <nav><button data-c="all" aria-pressed="true">الأخبار</button><button data-c="update" aria-pressed="false">التحديثات</button><button data-c="video" aria-pressed="false">الفيديو</button><button data-c="store" aria-pressed="false">المتجر</button><a href="community.html">المجتمع</a></nav>
-<input id="q" type="search" placeholder="بحث" aria-label="بحث"><button id="theme" aria-label="تبديل الوضع">🌓</button></div></header>
+<a href="community.html" style="border:1px solid var(--red);color:var(--red);border-radius:999px;padding:6px 16px;font-weight:600">دخول / تسجيل</a><input id="q" type="search" placeholder="بحث" aria-label="بحث"><button id="theme" aria-label="تبديل الوضع">الوضع</button></div></header>
 <div class="w"><section id="top"><a id="hero" target="_blank" rel="noopener"><b></b></a><div id="strip"></div></section>
 <h2><span id="title">آخر الأخبار</span></h2>
 <div id="list">جاري التحميل…</div><button id="more" hidden>المزيد من الأخبار</button>
@@ -56,6 +56,7 @@ const pic=n=>`url(https://i.ytimg.com/vi/${vid(n)}/hqdefault.jpg)`;
 const safe=n=>/^https:/.test(n.link)?n.link:"#";
 const up=n=>/\bupdate|\bversion\b|\bver\./i.test(n.original);
 const is={all:n=>!up(n),update:up,video:n=>!!vid(n),store:()=>false};
+const noEmoji=t=>(t||"").replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,"").trim();
 const el=(t,x,p)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e};
 function hero(n,b){
   $("hero").style.backgroundImage=pic(n);$("hero").href=safe(n);$("hero").firstChild.textContent=n.title;
@@ -80,7 +81,7 @@ for(const b of document.querySelectorAll("[data-c]"))b.onclick=()=>{
 };
 $("q").oninput=draw;$("more").onclick=()=>{limit+=8;draw()};
 fetch("news.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-  all=d;
+  all=d.map(n=>({...n,title:noEmoji(n.title),summary:noEmoji(n.summary),original:noEmoji(n.original)}));d=all;
   d.filter(vid).slice(0,5).forEach((n,i)=>{
     const b=el("button","",$("strip"));const m=el("img","",b);m.src=pic(n).slice(4,-1);m.alt="";
     el("span",n.title,b);b.onclick=()=>hero(n,b);if(!i)hero(n,b);

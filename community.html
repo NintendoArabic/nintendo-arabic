@@ -15,23 +15,47 @@ body{background-image:radial-gradient(#e6001222 2px,transparent 2px);background-
 article,.sec,#auth{background:Canvas}
 #auth{border-radius:12px;padding:8px}
 .sec{display:block;width:100%;text-align:right;margin-top:8px;padding:14px;cursor:pointer;border-inline-start:6px solid #e60012}
-.av{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-size:20px;margin-inline-end:8px}
-.pick{border:2px solid transparent;cursor:pointer}.pick.on{border-color:CanvasText}
+.av{vertical-align:middle;box-shadow:0 0 0 1px #8886;display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-size:20px;margin-inline-end:8px}
+.pick{border:3px solid transparent;cursor:pointer}.pick.on{border-color:CanvasText}
+body{max-width:860px;padding-top:0}
+header{background:linear-gradient(135deg,#e60012,#a3000d);color:#fff;border-radius:0 0 24px 24px;padding:20px 24px;text-align:center}
+header h1{color:#fff;font-size:28px;margin:0}header a{color:#fff}
+#auth{margin:16px 0;border:1px solid #8884;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+#list.in{display:block}
+.sec{margin:0;display:flex;gap:14px;align-items:center;border:1px solid #8884;border-top:5px solid #e60012;border-inline-start-width:1px;border-radius:16px;padding:18px}
+.sec:hover{border-color:#e60012}
+.ic{font-size:34px;width:64px;height:64px;flex:none;border-radius:16px;background:#e6001222;display:flex;align-items:center;justify-content:center}
+.sec b{display:block;font-size:17px}.sec small{display:block;opacity:.7}
+button{cursor:pointer}textarea{min-height:90px;margin-bottom:6px}
+article{border:1px solid #8884;border-radius:14px;padding:14px}
+article article{background:#8881}
+article button{font-size:12px;padding:2px 10px;margin-inline-end:6px}
+article time{font-size:12px;opacity:.6;margin-inline-start:8px}
+#gate{max-width:520px;margin:28px auto;border:1px solid #8884;border-radius:12px;padding:28px;background:Canvas;text-align:center}
+#gate .em{font-size:42px}
+#gate ul{padding:0;text-align:right;display:inline-block}
+#gate button{display:block;width:100%;border-radius:999px;padding:12px;margin-top:10px;font-weight:bold;border:2px solid #e60012;background:#e60012;color:#fff}
+#gate button.alt{background:transparent;color:#e60012}
+[hidden]{display:none!important}
 </style></head><body>
-<a href="./">→ رجوع للأخبار</a>
-<h1>مجتمع نينتندو بالعربية</h1>
-<p>كن محترماً، ولا تنشر اسمك الحقيقي أو رقمك أو مكانك أو أي معلومة شخصية.</p>
+<header><h1>مجتمع نينتندو بالعربية</h1><a href="./">→ رجوع للأخبار</a></header>
+<p style="text-align:center">كن محترماً، ولا تنشر اسمك الحقيقي أو رقمك أو مكانك أو أي معلومة شخصية.</p>
+<section id="gate" hidden><h2>حساب مجتمع نينتندو بالعربية</h2>
+<p>بحساب مجاني تقدر:</p><ul><li>تشارك في النقاشات وترد على اللاعبين</li><li>تطلب المساعدة في ألعابك</li><li>تلقى أحد يلعب معك</li></ul>
+<button class="g">تسجيل الدخول بحساب Google</button><button class="g alt">إنشاء حساب جديد بحساب Google</button>
+<p><small>هذا موقع جماهيري غير رسمي، وهذا الحساب ليس حساب Nintendo.</small></p></section>
 <div id="auth"></div><div id="new" hidden></div><div id="list">جاري التحميل…</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const URL_="https://gazfihfczxzvwkrmdcpb.supabase.co", KEY="sb_publishable_ZTVZBNMhxFRkfckEwRpdlg_Kfh_y5mc";
 const db=supabase.createClient(URL_,KEY),$=id=>document.getElementById(id);
 let me=null,nick=null;
-const AV={"🍄":"#ffd6d6","⭐":"#fff1b8","🐢":"#d4f5d0","🦊":"#ffe0c2","🐸":"#dcf7b5","🐼":"#e4e4ee","🐱":"#ffe9d6","🐲":"#d2f0ea","👾":"#e6dcff","🚀":"#d6e8ff","🏎️":"#ffd9ec","⚔️":"#dde3ea"};
-const CATS={general:"💬 نقاش عام",help:"❓ مساعدة في الألعاب",art:"🎨 لقطات ورسومات",players:"🤝 أبحث عن لاعبين"};
-let cat=null,avatar="🎮";
-function av(x,p){const e=el("span",x||"🎮",p);e.className="av";e.style.background=AV[x]||"#ddd";return e}
-function picker(p,done){const d=el("div","",p);for(const k in AV){const a=av(k,d);a.classList.add("pick");if(k==avatar)a.classList.add("on");a.onclick=()=>{avatar=k;[...d.children].forEach(c=>c.classList.toggle("on",c==a));done&&done()}}}
+const COLORS=["#e60012","#ff7a00","#f5c400","#35b24a","#00a99d","#2f80ed","#2b3a8f","#8e44ad","#e84393","#8d5a3b","#6b7280","#111111"];
+const CATS={general:"نقاش عام",help:"مساعدة في الألعاب",art:"لقطات ورسومات",players:"أبحث عن لاعبين"};
+let cat=null,avatar="#e60012";
+function av(x,p){const e=el("span","",p);e.className="av";e.style.background=COLORS.includes(x)?x:COLORS[0];return e}
+function picker(p,done){const d=el("div","",p);for(const k of COLORS){const a=av(k,d);a.classList.add("pick");if(k==avatar)a.classList.add("on");a.onclick=()=>{avatar=k;[...d.children].forEach(c=>c.classList.toggle("on",c==a));done&&done()}}}
 function el(t,x,p){const e=document.createElement(t);e.textContent=x;p.append(e);return e}
 async function run(q){const{error}=await q;if(error)alert("ما تمت العملية. إذا كنت تنشر، انتظر 20 ثانية وحاول.");return !error}
 function composer(box,parent){
@@ -41,7 +65,7 @@ function composer(box,parent){
 }
 function post(n,box,all){
   const a=el("article","",box);
-  av(n.profiles.avatar,a);el("strong",n.profiles.nickname,a);el("p",n.body,a);
+  av(n.profiles.avatar,a);el("strong",n.profiles.nickname,a);el("time",new Date(n.created_at).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{dateStyle:"medium"}),a);el("p",n.body,a);
   if(nick){
     const r=el("button","تبليغ",a);
     r.onclick=async()=>{await db.from("reports").insert({post_id:n.id});r.textContent="وصل البلاغ";r.disabled=true};
@@ -56,7 +80,12 @@ async function load(){
   const{data,error}=await db.from("posts").select("*,profiles(nickname,avatar)").order("created_at",{ascending:false}).limit(300);
   const box=$("list");box.textContent="";
   if(error)return box.textContent="تعذّر تحميل المشاركات.";
-  if(!cat){for(const k in CATS){const c=data.filter(x=>!x.parent_id&&x.category==k).length;const b=el("button",CATS[k]+" — المواضيع: "+c,box);b.className="sec";b.onclick=()=>{cat=k;load()}}$("new").hidden=true;return}
+  box.className=cat?"in":"";
+  if(!cat){const D={general:"سوالف وأخبار وآراء",help:"علقت في مرحلة؟ اسأل هنا",art:"شارك إبداعك ولحظاتك",players:"لقّ أحد يلعب معك"};
+    for(const k in CATS){const l=data.filter(x=>!x.parent_id&&x.category==k);const b=el("button","",box);b.className="sec";
+      const t=el("div","",b);el("b",CATS[k],t);el("small",D[k],t);
+      el("small","المواضيع: "+l.length+(l[0]?" · آخرها: "+l[0].body.slice(0,30):""),t);b.onclick=()=>{cat=k;load()}}
+    $("new").hidden=true;return}
   el("button","→ كل الأقسام",box).onclick=()=>{cat=null;load()};el("h2",CATS[cat],box);$("new").hidden=false;
   const top=data.filter(x=>!x.parent_id&&x.category==cat);
   if(!top.length)el("p","ما فيه مشاركات للحين، كن أول واحد.",box);
@@ -65,11 +94,13 @@ async function load(){
 async function start(){
   const box=$("auth");me=(await db.auth.getSession()).data.session?.user;
   if(!me){
-    el("button","دخول بحساب Google",box).onclick=()=>db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});
+    $("gate").hidden=false;box.hidden=true;$("list").hidden=true;
+    for(const b of document.querySelectorAll(".g"))b.onclick=()=>db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+    return;
   }else{
     const pr=(await db.from("profiles").select("nickname,avatar").eq("id",me.id).maybeSingle()).data;
     nick=pr?.nickname;if(pr?.avatar)avatar=pr.avatar;
-    if(nick){composer($("new"),null);const d=el("details","",box);el("summary","غيّر صورتك",d);picker(d,async()=>{if(await run(db.from("profiles").update({avatar}).eq("id",me.id)))load()})}
+    if(nick){composer($("new"),null);const d=el("details","",box);el("summary","غيّر لونك",d);picker(d,async()=>{if(await run(db.from("profiles").update({avatar}).eq("id",me.id)))load()})}
     else{
       picker(box);const i=el("input","",box);i.placeholder="اختر اسماً مستعاراً";i.maxLength=20;
       el("button","حفظ",box).onclick=async()=>{const{error}=await db.from("profiles").insert({id:me.id,nickname:i.value.trim(),avatar});error?alert("الاسم مأخوذ أو قصير."):location.reload()};
