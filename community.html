@@ -3,49 +3,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المجتمع | نينتندو بالعربية</title>
 <style>
-:root{color-scheme:light dark}
-body{font:15px/1.7 Tahoma,sans-serif;max-width:640px;margin:auto;padding:16px}
-h1{color:#e60012;font-size:22px}
-textarea,input,button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid gray}
-textarea{width:100%;box-sizing:border-box}
-article{border:1px solid gray;border-inline-start:4px solid #e60012;border-radius:8px;padding:10px;margin-top:12px}
-article article{border-inline-start-width:1px}
-p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
-body{background-image:radial-gradient(#e6001222 2px,transparent 2px);background-size:24px 24px}
-article,.sec,#auth{background:Canvas}
-#auth{border-radius:12px;padding:8px}
-.sec{display:block;width:100%;text-align:right;margin-top:8px;padding:14px;cursor:pointer;border-inline-start:6px solid #e60012}
-.av{vertical-align:middle;box-shadow:0 0 0 1px #8886;display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-size:20px;margin-inline-end:8px}
-.pick{border:3px solid transparent;cursor:pointer}.pick.on{border-color:CanvasText}
-body{max-width:860px;padding-top:0}
-header{background:linear-gradient(135deg,#e60012,#a3000d);color:#fff;border-radius:0 0 24px 24px;padding:20px 24px;text-align:center}
-header h1{color:#fff;font-size:28px;margin:0}header a{color:#fff}
-#auth{margin:16px 0;border:1px solid #8884;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+:root{--bg:#f2f2f2;--card:#fff;--ink:#333;--line:#e2e3e7;--red:#e60012;color-scheme:light}
+:root[data-theme=dark]{--bg:#141519;--card:#1e2026;--ink:#eee;--line:#31333b;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Alexandria,Tahoma,sans-serif}
+header{background:var(--card);border-bottom:3px solid var(--red);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:20px;color:var(--red)}header a{color:var(--ink);text-decoration:none;font-weight:bold}
+main{max-width:900px;margin:auto;padding:20px 16px}
+.rules{text-align:center;font-size:13px}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+textarea{width:100%;min-height:90px;border-radius:12px;cursor:text}
+#gate{max-width:640px;margin:20px auto;text-align:center}
+#gate h2{font-size:26px;font-weight:normal}
+.panel{background:var(--card);border-radius:8px;padding:32px 24px}
+.panel ul{list-style:none;padding:0}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+#gate button{flex:1;min-width:220px;background:var(--red);border-color:var(--red);color:#fff;font-weight:bold;padding:12px}
+#auth{background:var(--card);border-radius:8px;padding:12px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 #list.in{display:block}
-.sec{margin:0;display:flex;gap:14px;align-items:center;border:1px solid #8884;border-top:5px solid #e60012;border-inline-start-width:1px;border-radius:16px;padding:18px}
-.sec:hover{border-color:#e60012}
-.ic{font-size:34px;width:64px;height:64px;flex:none;border-radius:16px;background:#e6001222;display:flex;align-items:center;justify-content:center}
-.sec b{display:block;font-size:17px}.sec small{display:block;opacity:.7}
-button{cursor:pointer}textarea{min-height:90px;margin-bottom:6px}
-article{border:1px solid #8884;border-radius:14px;padding:14px}
-article article{background:#8881}
-article button{font-size:12px;padding:2px 10px;margin-inline-end:6px}
+.sec{display:flex;text-align:right;border-radius:8px;border:1px solid var(--line);border-top:4px solid var(--red);padding:22px}
+.sec b{display:block;font-size:18px}.sec small{display:block;opacity:.65}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
 article time{font-size:12px;opacity:.6;margin-inline-start:8px}
-#gate{max-width:520px;margin:28px auto;border:1px solid #8884;border-radius:12px;padding:28px;background:Canvas;text-align:center}
-#gate .em{font-size:42px}
-#gate ul{padding:0;text-align:right;display:inline-block}
-#gate button{display:block;width:100%;border-radius:999px;padding:12px;margin-top:10px;font-weight:bold;border:2px solid #e60012;background:#e60012;color:#fff}
-#gate button.alt{background:transparent;color:#e60012}
-[hidden]{display:none!important}
+article button{font-size:12px;padding:2px 12px;margin-inline-end:6px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}
+.av{display:inline-block;width:34px;height:34px;border-radius:50%;margin-inline-end:8px;vertical-align:middle}
+.pick{cursor:pointer;border:3px solid transparent}.pick.on{border-color:var(--ink)}
 </style></head><body>
-<header><h1>مجتمع نينتندو بالعربية</h1><a href="./">→ رجوع للأخبار</a></header>
-<p style="text-align:center">كن محترماً، ولا تنشر اسمك الحقيقي أو رقمك أو مكانك أو أي معلومة شخصية.</p>
-<section id="gate" hidden><h2>حساب مجتمع نينتندو بالعربية</h2>
-<p>بحساب مجاني تقدر:</p><ul><li>تشارك في النقاشات وترد على اللاعبين</li><li>تطلب المساعدة في ألعابك</li><li>تلقى أحد يلعب معك</li></ul>
-<button class="g">تسجيل الدخول بحساب Google</button><button class="g alt">إنشاء حساب جديد بحساب Google</button>
-<p><small>هذا موقع جماهيري غير رسمي، وهذا الحساب ليس حساب Nintendo.</small></p></section>
-<div id="auth"></div><div id="new" hidden></div><div id="list">جاري التحميل…</div>
+<header><h1>مجتمع نينتندو بالعربية</h1><a href="./">رجوع للأخبار</a></header>
+<main>
+<section id="gate" hidden><h2>حساب المجتمع</h2>
+<div class="panel"><p>سجل دخولك أو أنشئ حساباً جديداً عشان تشوف المجتمع.</p>
+<ul><li>شارك في النقاشات ورد على اللاعبين</li><li>اطلب المساعدة في ألعابك</li><li>لقّ أحد يلعب معك</li></ul>
+<div class="btns"><button class="g">تسجيل الدخول</button><button class="g">إنشاء حساب</button></div></div>
+<p class="rules">الدخول بحساب Google. هذا موقع غير رسمي، والحساب ليس حساب Nintendo.</p></section>
+<p class="rules">كن محترماً، ولا تنشر أي معلومة شخصية.</p>
+<div id="auth"></div>
+<div id="new" hidden></div><div id="list">جاري التحميل…</div>
+</main>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const URL_="https://gazfihfczxzvwkrmdcpb.supabase.co", KEY="sb_publishable_ZTVZBNMhxFRkfckEwRpdlg_Kfh_y5mc";
