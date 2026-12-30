@@ -4,75 +4,87 @@
 <title>نينتندو بالعربية | Nintendo in Arabic</title>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f8;--ink:#181a24;--card:#fff;--mute:#5d6378;--line:#dde0e8;--red:#e60012;color-scheme:light}
-:root[data-theme=dark]{--bg:#121319;--ink:#eef0f6;--card:#1c1e27;--mute:#a4a9bb;--line:#30333f;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
+:root{--bg:#fff;--ink:#222;--soft:#f3f3f4;--mute:#6b6e78;--line:#e2e3e7;--red:#e60012;color-scheme:light}
+:root[data-theme=dark]{--bg:#141519;--ink:#eee;--soft:#1e2026;--mute:#a2a5b0;--line:#31333b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:14px/1.7 Alexandria,Tahoma,sans-serif}
-.w{max-width:1040px;margin:auto;padding:12px 16px}
-header{background:var(--red);color:#fff}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:22px;font-weight:800}
-header p{font-size:12px;text-align:right}
-button,input{font:inherit;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
-button{cursor:pointer}
-button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-input{flex:1;min-width:160px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;align-items:start}
-#list>p{grid-column:1/-1}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-article div{padding:10px 12px}
-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-h2{font-size:14px;line-height:1.7;margin-bottom:4px}
-small,summary{color:var(--mute);font-size:11px}
-summary{cursor:pointer;margin-top:4px}
-article p{font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-a{color:var(--red);font-weight:600;font-size:12px}
-.store{display:inline-block;background:var(--card);border:1px solid var(--red);border-radius:999px;padding:6px 14px;text-decoration:none}
-[hidden]{display:none!important}
-footer{color:var(--mute);font-size:12px}
+.w{max-width:1040px;margin:auto;padding:0 16px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+header{border-bottom:3px solid var(--red)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:10px}
+.logo{font-size:20px;font-weight:800;color:var(--red);margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap}
+nav>*{border:0;border-radius:0;background:none;padding:8px 16px;font-weight:600;font-size:13px}
+nav [aria-pressed=true]{color:var(--red);box-shadow:0 -3px var(--red) inset}
+#hero{position:relative;display:block;height:clamp(200px,45vw,420px);background:#000 center/cover}
+#hero b{position:absolute;inset:auto 0 0;padding:40px 24px 16px;background:linear-gradient(transparent,#000d);color:#fff;font-size:clamp(15px,2.6vw,24px)}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;gap:8px;padding-block:10px}
+#strip button{display:flex;gap:8px;align-items:center;border:0;padding:4px;text-align:right;font-size:11px}
+#strip img{width:56px;height:40px;object-fit:cover;flex:none}
+#strip [aria-pressed=true]{color:var(--red);font-weight:600}
+h2{font-size:18px;margin:28px 0 16px;border-bottom:1px solid var(--line)}
+h2 span{display:inline-block;border-bottom:3px solid var(--red);padding-bottom:6px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:24px 16px}
+article a{display:flex;flex-direction:column;gap:6px;height:100%}
+.pic{aspect-ratio:16/9;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--red)}
+h3{font-size:13px;line-height:1.8}
+article small{color:var(--mute);font-size:11px;margin-top:auto}
+article a:hover h3{color:var(--red)}
+#more{display:block;margin:24px auto;background:var(--red);border-color:var(--red);color:#fff;padding:10px 40px}
+#stores{display:flex;flex-wrap:wrap;gap:12px}
+#stores a{border:2px solid var(--red);border-radius:4px;padding:20px 32px;font-weight:600}
+footer{background:var(--soft);border-top:8px solid var(--red);margin-top:40px;font-size:12px}
+footer .w{display:flex;flex-wrap:wrap;gap:40px;padding-block:24px}
+footer a,footer b{display:block}
 </style></head><body>
-<header><div class="w"><div><h1>نينتندو بالعربية</h1><p dir="ltr">Nintendo in Arabic</p></div><button id="theme"></button></div></header>
-<main class="w">
-  <p><a href="community.html">👥 دخول مجتمع اللاعبين</a></p>
-<nav><button data-c="all" aria-pressed="true">الأخبار</button><button data-c="video" aria-pressed="false">فيديو</button><button data-c="update" aria-pressed="false">تحديثات</button><button data-c="store" aria-pressed="false">المتجر</button><input id="q" type="search" placeholder="ابحث في الأخبار" aria-label="ابحث في الأخبار"></nav>
-<nav id="stores" hidden><a class="store" href="https://www.nintendo.com/us/store/games/" target="_blank" rel="noopener">تصفح المتجر الأمريكي</a><a class="store" href="https://www.nintendo.com/en-gb/Games/Explore-Games/Games-347085.html" target="_blank" rel="noopener">تصفح الألعاب في الموقع الأوروبي</a></nav>
-<div id="list"><p>جاري تحميل الأخبار…</p></div></main>
-<footer class="w">موقع جماهيري غير رسمي ولا يتبع لشركة Nintendo. الترجمة آلية، ارجع للمصدر للتأكد.</footer>
+<header><div class="w"><a class="logo" href="./">نينتندو بالعربية</a>
+<nav><button data-c="all" aria-pressed="true">الأخبار</button><button data-c="update" aria-pressed="false">التحديثات</button><button data-c="video" aria-pressed="false">الفيديو</button><button data-c="store" aria-pressed="false">المتجر</button><a href="community.html">المجتمع</a></nav>
+<input id="q" type="search" placeholder="بحث" aria-label="بحث"><button id="theme" aria-label="تبديل الوضع">🌓</button></div></header>
+<div class="w"><section id="top"><a id="hero" target="_blank" rel="noopener"><b></b></a><div id="strip"></div></section>
+<h2><span id="title">آخر الأخبار</span></h2>
+<div id="list">جاري التحميل…</div><button id="more" hidden>المزيد من الأخبار</button>
+<div id="stores" hidden><a href="https://www.nintendo.com/us/store/games/" target="_blank" rel="noopener">المتجر الأمريكي</a><a href="https://www.nintendo.com/en-gb/Games/Explore-Games/Games-347085.html" target="_blank" rel="noopener">الموقع الأوروبي</a></div></div>
+<footer><div class="w"><div><b>نينتندو بالعربية</b>موقع جماهيري غير رسمي ولا يتبع لشركة Nintendo.<br>الترجمة آلية، ارجع للمصدر للتأكد.</div><div><b>روابط</b><a href="community.html">مجتمع اللاعبين</a><a href="#top">أعلى الصفحة</a></div></div></footer>
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement;
-let all=[],cat="all";
-function setTheme(t){root.dataset.theme=t;$("theme").textContent=t=="dark"?"وضع نهاري":"وضع ليلي";try{localStorage.theme=t}catch(e){}}
-let saved;try{saved=localStorage.theme}catch(e){}
-setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
-$("theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");
-const is={all:n=>!is.update(n),
-  video:n=>/youtube\.com/.test(n.link),
-  update:n=>/\bupdate|\bversion\b|\bver\./i.test(n.original),
-  game:n=>/\bgame|\bdemo\b|eshop|\bdlc\b|launch|release|available|coming/i.test(n.original)&&!is.update(n)};
+let all=[],cat="all",limit=8;
+try{root.dataset.theme=localStorage.theme||"light"}catch(e){}
+$("theme").onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";root.dataset.theme=t;try{localStorage.theme=t}catch(e){}};
+const vid=n=>(n.link.match(/youtube\.com\/(?:watch\?v=|shorts\/)([\w-]{11})/)||[])[1];
+const pic=n=>`url(https://i.ytimg.com/vi/${vid(n)}/hqdefault.jpg)`;
+const safe=n=>/^https:/.test(n.link)?n.link:"#";
+const up=n=>/\bupdate|\bversion\b|\bver\./i.test(n.original);
+const is={all:n=>!up(n),update:up,video:n=>!!vid(n),store:()=>false};
 const el=(t,x,p)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e};
+function hero(n,b){
+  $("hero").style.backgroundImage=pic(n);$("hero").href=safe(n);$("hero").firstChild.textContent=n.title;
+  for(const x of $("strip").children)x.setAttribute("aria-pressed",x==b);
+}
 function draw(){
-  const shop=cat=="store";$("stores").hidden=!shop;$("list").hidden=shop;$("q").hidden=shop;
-  const v=$("q").value.trim().toLowerCase(),list=$("list");list.textContent="";
+  const v=$("q").value.trim().toLowerCase(),shop=cat=="store",list=$("list");
+  $("stores").hidden=!shop;list.hidden=shop;$("top").hidden=cat!="all"||!!v||!$("strip").children.length;
+  $("title").textContent={all:"آخر الأخبار",update:"التحديثات",video:"الفيديو",store:"المتجر"}[cat];
   const r=all.filter(n=>is[cat](n)&&(n.title+n.summary+n.original).toLowerCase().includes(v));
-  if(!r.length)el("p",all.length?"ما فيه أخبار بهذا الاختيار.":"ما فيه أخبار للحين.",list);
-  for(const n of r){
-    const a=el("article","",list);
-    const id=(n.link.match(/youtube\.com\/(?:watch\?v=|shorts\/)([\w-]{11})/)||[])[1];
-    if(id){const i=el("img","",a);i.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";i.alt="";i.loading="lazy"}
-    const b=el("div","",a);
-    el("h2",n.title,b);
-    el("small",new Date(n.date).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{dateStyle:"medium"}),b);
-    if(n.summary)el("p",n.summary,b);
-    const d=el("details","",b);el("summary","النص الإنجليزي",d);el("small",n.original,d).dir="ltr";
-    const l=el("a",id?"شاهد الفيديو":"اقرأ من المصدر",b);if(/^https:/.test(n.link))l.href=n.link;
+  list.textContent=r.length?"":"ما فيه أخبار بهذا الاختيار.";$("more").hidden=r.length<=limit;
+  for(const n of r.slice(0,limit)){
+    const a=el("a","",el("article","",list));a.href=safe(n);a.target="_blank";a.rel="noopener";a.title=n.summary||"";
+    const p=el("div",vid(n)?"":"خبر",a);p.className="pic";if(vid(n))p.style.backgroundImage=pic(n);
+    el("h3",n.title,a);el("small",new Date(n.date).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{dateStyle:"long"}),a);
   }
 }
 for(const b of document.querySelectorAll("[data-c]"))b.onclick=()=>{
-  cat=b.dataset.c;
+  cat=b.dataset.c;limit=8;
   for(const x of document.querySelectorAll("[data-c]"))x.setAttribute("aria-pressed",x==b);
   draw();
 };
-$("q").oninput=draw;
-fetch("news.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{all=d;draw()}).catch(()=>$("list").textContent="تعذّر تحميل الأخبار، حدّث الصفحة.");
+$("q").oninput=draw;$("more").onclick=()=>{limit+=8;draw()};
+fetch("news.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  all=d;
+  d.filter(vid).slice(0,5).forEach((n,i)=>{
+    const b=el("button","",$("strip"));const m=el("img","",b);m.src=pic(n).slice(4,-1);m.alt="";
+    el("span",n.title,b);b.onclick=()=>hero(n,b);if(!i)hero(n,b);
+  });
+  draw();
+}).catch(()=>$("list").textContent="تعذّر تحميل الأخبار، حدّث الصفحة.");
 </script></body></html>
